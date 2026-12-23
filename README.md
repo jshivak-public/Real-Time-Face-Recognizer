@@ -1,56 +1,33 @@
-# Face Recognition Comparison Demo
+# Real-Time Face Recognition Demo
 
-This project implement a simple face recognition pipeline using OpenCV and the `face_recognition` library. The goal of the script is to demonstrate how facial encodings can be extracted from images and compared to determine whether two images contain the same person.
+Python/OpenCV learning project that compares pretrained face embeddings in still images and a local webcam feed. Both scripts use the `face_recognition` library rather than training a custom model.
 
-This serves as a lightweight computer vision demo focused on understanding face embeddings, similarity metrics, and basic image annotation.
+## What's implemented
 
-## Overview
+| Script | Purpose |
+|---|---|
+| [main.py](main.py) | Extracts the first face from two sample images, computes a match and face distance, and draws annotations. |
+| [attendence_project.py](attendence_project.py) | Loads reference images by filename and compares their embeddings with faces detected in a webcam frame. |
 
-The pipeline follows a straightforward flow:
+The image comparison path extracts pretrained 128-dimensional face descriptors and compares distances using the library's match criterion. The webcam demo detects faces in downscaled frames, scales bounding boxes back to full resolution, compares embeddings against the local reference set and displays the closest matching label or unknown.
 
-- Load reference and test images from disk
-- Detect faces and extract facial embeddings
-- Compare the embeddings using distance-based similarity
-- Visualize the results directly on the images
+## Run locally
 
-The project emphasizes clarity and interpretability rather than performance or scalability.
+Use a Python environment supported by `face_recognition` and its dlib dependency. Some platforms require a native C++ build toolchain to install dlib.
 
-## Face Detection and Encoding
+```bash
+python -m pip install opencv-python numpy face-recognition
+python main.py
+```
 
-- Images are loaded using `face_recognition` and converted from BGR to RGB.
-- Face locations are detected using the built-in face detector.
-- Each detected face is encoded into a fixed-length feature vector.
-- These encodings represent key facial features used for comparison.
+The still-image demo opens two local OpenCV windows and waits for a key press. To try the separate webcam demo using consenting participants and valid single-face reference images:
 
-## Face Comparison
+```bash
+python attendence_project.py
+```
 
-- The reference face encoding is compared against a test image encoding.
-- Two metrics are used:
-  - A boolean match result indicating whether the faces are considered the same
-  - A face distance score measuring similarity between embeddings
-- Lower distance values indicate a closer match between faces.
+Run from the repository root; the scripts use relative `images/` paths. Stop the webcam loop from the terminal with Ctrl+C.
 
-## Visualization
+## Limitations
 
-- Bounding boxes are drawn around detected faces using OpenCV.
-- The comparison result and distance score are overlaid on the test image.
-- Both the reference image and test image are displayed side-by-side for inspection.
-
-## Design Notes
-
-- This project uses pre-trained face embeddings rather than training a custom model.
-- Designed for single-face images to keep the logic simple.
-- Intended as a learning and demonstration tool rather than a production system.
-
-## Tech Stack
-
-- Python
-- OpenCV
-- NumPy
-- face_recognition
-
-## Notes
-
-- Images must be provided in advance and contain clearly visible faces.
-- Only the first detected face in each image is used for comparison.
-- This project provides a baseline understanding of face recognition workflows that can be extended to video or real-time applications.
+This is an exploratory local demo, not an access control or attendance system. It does not implement attendance persistence, liveness checks, calibrated accuracy evaluation or robust camera/error handling. The webcam path also needs more consistent RGB preprocessing. Use only images and video you are authorized to process; do not treat a face match as proof of identity.
